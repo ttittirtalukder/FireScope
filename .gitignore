@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+# Large or private files (do not upload to GitHub)
+data/*
+videos/*
+runs/
+outputs/*
+models/*.pt
+models/*.joblib
+*.joblib
+webapp/models/
+*.pt
+results/features.csv
+labels.csv
+kaggle.json
+
+# macOS
+.DS_Store
+!.gitkeep

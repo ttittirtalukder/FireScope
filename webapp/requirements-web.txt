@@ -1,0 +1,10 @@
+flask>=3.0
+pillow>=10.0
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+gunicorn>=22.0
+# Optional for full YOLO inference (install when using best.pt):
+# ultralytics>=8.2
+# opencv-python>=4.8

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FireScope — Context-Aware Kitchen Fire Severity Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2c.5 3.5 3.5 5 3.5 8.5a3.5 3.5 0 1 1-7 0c0-1.6.7-2.9 1.5-4-.2 1.6.8 2.4 1.8 2.4.8 0 1.4-.6 1.4-1.5 0-1.5-.8-3.2-1.2-5.4Z" />
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3" opacity="0.55" />
+          </svg>
+        </span>
+        <span class="brand-name">FireScope</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo">Live Demo</a>
+        <a href="#results">Results</a>
+        <a href="#severity">Severity Levels</a>
+        <a href="#architecture">Pipeline</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#deploy">Host &amp; Weights</a>
+      </nav>
+
+      <div id="engine-status-pill" class="status-pill status-demo" title="Inference engine status">
+        <span class="status-dot"></span>
+        <span id="engine-status-text">Checking engine...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Real-Time Kitchen Safety &amp; Temporal Vision</div>
+          <h1>Distinguish a <span>controlled stove flame</span> from an unattended emergency.</h1>
+          <p class="hero-lead">
+            FireScope combines dual YOLO object detection with a 5-second temporal feature tracker and
+            cost-sensitive severity classification (<strong>L0–L4</strong>) so benign cooking stays calm
+            while unattended or spreading fires escalate immediately.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Launch Interactive Demo</a>
+            <a href="#sandbox" class="btn btn-secondary">Try Feature Sandbox</a>
+            <a href="#deploy" class="btn btn-ghost">Plug In Weights &rarr;</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <span class="metric-val">0.771</span>
+              <span class="metric-lbl">Detector mAP@0.5 (test)</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">5</span>
+              <span class="metric-lbl">Severity Levels (L0–L4)</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">10</span>
+              <span class="metric-lbl">Spatial + Temporal Features</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">5.0s</span>
+              <span class="metric-lbl">Sliding Window Tracker</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">15f</span>
+              <span class="metric-lbl">Hysteresis Hold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="mono-tag">firescope_core.py</span>
+            <span class="badge-live">LIVE ENGINE</span>
+          </div>
+          <div class="hero-preview-box">
+            <div class="preview-hud">
+              <div class="preview-level level-2">L2 Unattended or growing</div>
+              <div class="preview-score">Score <strong>5.0</strong> / 10</div>
+            </div>
+            <div class="preview-scene">
+              <div class="roi-stove"><span>stove ROI (COCO 69)</span></div>
+              <div class="roi-fire"><span>fire 0.89</span></div>
+              <div class="roi-smoke"><span>smoke 0.74</span></div>
+              <div class="roi-note">person: absent (62s)</div>
+            </div>
+            <div class="preview-action">
+              Action: <span>Alert occupant - extinguish (lid / Class K for oil)</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <code>S_t = 2.5 * &Sigma;_k k * P(k)</code>
+            <span>Cost weight &alpha; = 3.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Studio -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Interactive Demo Studio</div>
+            <h2>Test FireScope Live in Your Browser</h2>
+            <p class="section-sub">
+              Every mode below feeds detections directly through the real Python <code>firescope_core.py</code>
+              temporal tracker, smoother, and severity engine on the Flask backend.
+            </p>
+          </div>
+          <div id="demo-mode-banner" class="mode-notice">
+            Loading engine capabilities...
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="simulator" role="tab" aria-selected="true">
+            1. Kitchen Scenario Simulator
+          </button>
+          <button class="tab-btn" data-tab="upload" role="tab" aria-selected="false">
+            2. Upload Video / Image
+          </button>
+          <button class="tab-btn" data-tab="webcam" role="tab" aria-selected="false">
+            3. Live Webcam
+          </button>
+        </div>
+
+        <div class="demo-workspace">
+          <!-- Left: Viewport & Controls -->
+          <div class="demo-stage-panel">
+            <!-- Tab 1 Controls: Simulator -->
+            <div class="tab-controls active" data-tab-panel="simulator">
+              <div class="scenario-pills" id="scenario-pills">
+                <button class="scenario-btn active" data-scenario="l0">L0: Controlled Simmer</button>
+                <button class="scenario-btn" data-scenario="l1">L1: Attended Pan Flare</button>
+                <button class="scenario-btn" data-scenario="l2">L2: Unattended Oil Fire</button>
+                <button class="scenario-btn" data-scenario="l3">L3: Spreading Counter Fire</button>
+                <button class="scenario-btn" data-scenario="l4">L4: Room Involvement</button>
+              </div>
+              <div class="sim-quick-toggles">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="sim-person-toggle" checked />
+                  <span>Person Present</span>
+                </label>
+                <label class="toggle-chip">
+                  <span>Flame Intensity</span>
+                  <input type="range" id="sim-intensity" min="0.2" max="2.2" step="0.1" value="1.0" />
+                </label>
+                <button class="btn btn-sm btn-secondary" id="sim-reset-btn">Reset Tracker</button>
+              </div>
+            </div>
+
+            <!-- Tab 2 Controls: Upload -->
+            <div class="tab-controls" data-tab-panel="upload">
+              <div class="upload-bar">
+                <label class="btn btn-primary btn-sm file-label">
+                  Choose Image or Video (.mp4 / .webm / .jpg / .png)
+                  <input type="file" id="media-upload-input" accept="image/*,video/*" hidden />
+                </label>
+                <button class="btn btn-secondary btn-sm" id="upload-play-btn" disabled>Pause</button>
+                <label class="toggle-chip" id="upload-person-wrap" title="Used in Demo Heuristic mode when COCO person detector isn't loaded">
+                  <input type="checkbox" id="upload-person-toggle" />
+                  <span>Simulate Person Present</span>
+                </label>
+                <button class="btn btn-ghost btn-sm" id="reset-roi-btn">Reset Stove ROI</button>
+              </div>
+              <p class="hint-text">Tip: Click and drag on the canvas to set a custom Stove ROI box (like <code>--stove X1 Y1 X2 Y2</code>).</p>
+            </div>
+
+            <!-- Tab 3 Controls: Webcam -->
+            <div class="tab-controls" data-tab-panel="webcam">
+              <div class="upload-bar">
+                <button class="btn btn-primary btn-sm" id="webcam-start-btn">Start Webcam</button>
+                <button class="btn btn-secondary btn-sm" id="webcam-stop-btn" disabled>Stop</button>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="webcam-person-toggle" checked />
+                  <span>Simulate Person Present</span>
+                </label>
+              </div>
+              <p class="hint-text">Frames stay local on your machine. Hold a warm light/flame or test clip in front of the camera to trigger detections.</p>
+            </div>
+
+            <!-- Shared Canvas Viewport -->
+            <div class="canvas-wrapper">
+              <canvas id="demo-canvas" width="640" height="360"></canvas>
+              <video id="hidden-video" playsinline muted style="display:none;"></video>
+              <div id="canvas-empty-overlay" class="canvas-empty hidden">
+                Select an image/video file or start your webcam above to run FireScope analysis.
+              </div>
+            </div>
+
+            <!-- Risk Timeline Chart -->
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <span>Temporal Risk Score History (0–10)</span>
+                <span id="fps-readout" class="mono-small">0.0 FPS</span>
+              </div>
+              <canvas id="risk-chart" width="640" height="90"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Live Telemetry Sidebar -->
+          <aside class="telemetry-panel">
+            <div class="severity-banner level-0" id="live-severity-banner">
+              <div class="sev-top">
+                <span class="sev-badge" id="live-level-tag">L0</span>
+                <span class="sev-score">Score <strong id="live-score">0.0</strong> / 10</span>
+              </div>
+              <div class="sev-name" id="live-level-name">L0 No fire / controlled flame</div>
+              <div class="sev-action" id="live-action">No action</div>
+              <div class="sev-meta">
+                <span>Raw: <strong id="live-raw-level">L0</strong></span>
+                <span>Mode: <strong id="live-infer-mode">sim</strong></span>
+              </div>
+            </div>
+
+            <div class="telemetry-group">
+              <h3>Per-Frame Features</h3>
+              <div class="feat-list" id="frame-feat-list">
+                <div class="feat-row" data-feat="flame_area">
+                  <div class="feat-label"><span>flame_area (a_t)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-bar"><div class="feat-fill"></div></div>
+                </div>
+                <div class="feat-row" data-feat="smoke_area">
+                  <div class="feat-label"><span>smoke_area</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-bar"><div class="feat-fill smoke"></div></div>
+                </div>
+                <div class="feat-row" data-feat="stove_overlap">
+                  <div class="feat-label"><span>stove_overlap (o_t)</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-bar"><div class="feat-fill stove"></div></div>
+                </div>
+                <div class="feat-row" data-feat="person">
+                  <div class="feat-label"><span>person (p_t)</span><span class="feat-val">0</span></div>
+                  <div class="feat-bar"><div class="feat-fill person"></div></div>
+                </div>
+                <div class="feat-row" data-feat="fire_conf">
+                  <div class="feat-label"><span>fire_conf</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-bar"><div class="feat-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-group">
+              <h3>Temporal Features (5s Window)</h3>
+              <div class="feat-list" id="temporal-feat-list">
+                <div class="feat-row" data-feat="growth">
+                  <div class="feat-label"><span>growth (g_t /s)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-bar"><div class="feat-fill"></div></div>
+                </div>
+                <div class="feat-row" data-feat="flicker">
+                  <div class="feat-label"><span>flicker (&phi;_t)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-bar"><div class="feat-fill"></div></div>
+                </div>
+                <div class="feat-row" data-feat="smoke_trend">
+                  <div class="feat-label"><span>smoke_trend (/s)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-bar"><div class="feat-fill smoke"></div></div>
+                </div>
+                <div class="feat-row" data-feat="unattended_sec">
+                  <div class="feat-label"><span>unattended_sec (u_t)</span><span class="feat-val">0.0s</span></div>
+                  <div class="feat-bar"><div class="feat-fill warn"></div></div>
+                </div>
+                <div class="feat-row" data-feat="fire_persist">
+                  <div class="feat-label"><span>fire_persist</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-bar"><div class="feat-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detector Results Section -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Measured Results</div>
+            <h2>Fire &amp; Smoke Detector Performance</h2>
+            <p class="section-sub">
+              YOLOv8n fine-tuned for 25 epochs on a merged dataset (D-Fire, Home Fire, kitchen safety):
+              19,992 training, 3,214 validation and 5,657 held-out test images. Trained on an Apple M4 (MPS).
+            </p>
+          </div>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-chip"><span class="metric-val">0.771</span><span class="metric-lbl">mAP@0.5</span></div>
+          <div class="metric-chip"><span class="metric-val">0.447</span><span class="metric-lbl">mAP@0.5:0.95</span></div>
+          <div class="metric-chip"><span class="metric-val">0.738</span><span class="metric-lbl">Fire AP@0.5</span></div>
+          <div class="metric-chip"><span class="metric-val">0.804</span><span class="metric-lbl">Smoke AP@0.5</span></div>
+          <div class="metric-chip"><span class="metric-val">~0.8 ms</span><span class="metric-lbl">Inference per image</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Severity Scale Section -->
+    <section id="severity" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Graduated Response Framework</div>
+            <h2>Five Severity Levels (L0–L4)</h2>
+            <p class="section-sub">
+              Defined directly in <code>firescope_core.py</code> with cost-sensitive weights so
+              under-predicting dangerous emergencies is penalized up to 4&times; more heavily.
+            </p>
+          </div>
+        </div>
+
+        <div class="levels-grid">
+          <article class="level-card level-0">
+            <div class="level-head">
+              <span class="level-pill">L0</span>
+              <span class="level-score">0.0 / 10</span>
+            </div>
+            <h3>No fire / controlled flame</h3>
+            <p>No active flame, or a small controlled burner flame (<code>a_t &lt; 0.03</code>) overlapping the stove (<code>o_t &ge; 0.7</code>) while attended or briefly unattended.</p>
+            <div class="level-action"><strong>Action:</strong> No action</div>
+          </article>
+
+          <article class="level-card level-1">
+            <div class="level-head">
+              <span class="level-pill">L1</span>
+              <span class="level-score">2.5 / 10</span>
+            </div>
+            <h3>Small fire, attended</h3>
+            <p>Small active flame with an occupant present in the kitchen, or a controlled stove flame unattended for &ge; 60s.</p>
+            <div class="level-action"><strong>Action:</strong> Keep watching</div>
+          </article>
+
+          <article class="level-card level-2">
+            <div class="level-head">
+              <span class="level-pill">L2</span>
+              <span class="level-score">5.0 / 10</span>
+            </div>
+            <h3>Unattended or growing</h3>
+            <p>Flame present with no person detected, or attended small flame showing rapid growth (<code>g_t &ge; 0.01/s</code>) or long unattended duration.</p>
+            <div class="level-action"><strong>Action:</strong> Alert occupant — extinguish (lid / Class K for oil)</div>
+          </article>
+
+          <article class="level-card level-3">
+            <div class="level-head">
+              <span class="level-pill">L3</span>
+              <span class="level-score">7.5 / 10</span>
+            </div>
+            <h3>Spreading in room</h3>
+            <p>Flame area exceeds <code>0.08</code>, heavy smoke (<code>&ge; 0.25</code>), or non-stove fire (<code>o_t &lt; 0.3</code>) with <code>a_t &ge; 0.03</code>.</p>
+            <div class="level-action"><strong>Action:</strong> Evacuate — CALL FIRE DEPARTMENT</div>
+          </article>
+
+          <article class="level-card level-4">
+            <div class="level-head">
+              <span class="level-pill">L4</span>
+              <span class="level-score">10.0 / 10</span>
+            </div>
+            <h3>Room involvement</h3>
+            <p>Large-scale fire covering at least <code>20%</code> of the camera view (<code>a_t &ge; 0.20</code>), requiring immediate emergency dispatch.</p>
+            <div class="level-action"><strong>Action:</strong> EMERGENCY — CALL FIRE DEPARTMENT NOW</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">System Architecture</div>
+            <h2>How FireScope Works Under the Hood</h2>
+            <p class="section-sub">
+              A lightweight two-stage vision and temporal reasoning pipeline designed to run in real time on a laptop GPU or CPU.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="pipe-card">
+            <div class="pipe-num">01</div>
+            <h3>Dual YOLO Detection</h3>
+            <p>
+              Runs a fine-tuned YOLOv8n (<code>best.pt</code>, merged D-Fire + Home Fire + kitchen data) for <code>fire</code> and <code>smoke</code>
+              alongside pretrained COCO (<code>yolov8n.pt</code>) for <code>person</code> (class 0), <code>oven</code> (class 69) or a fixed stove ROI,
+              and cats/dogs (shown only; fire on a pet still counts as fire).
+            </p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">02</div>
+            <h3>Spatial Context Features</h3>
+            <p>
+              Computes normalized <code>flame_area</code>, <code>smoke_area</code>, <code>stove_overlap</code> (fraction of flame inside the stove box),
+              <code>person</code> presence, and peak <code>fire_conf</code> per frame.
+            </p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">03</div>
+            <h3>5s Sliding Window Tracker</h3>
+            <p>
+              <code>TemporalTracker</code> buffers 5 seconds of history to extract <code>growth</code> rate,
+              <code>flicker</code> (coefficient of variation), <code>smoke_trend</code>, <code>unattended_sec</code>, and <code>fire_persist</code>
+              (share of the last 2 s with fire; brief flashes below 0.6 are ignored unless smoke is heavy).
+            </p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">04</div>
+            <h3>Cost-Sensitive Classifier + Smoother</h3>
+            <p>
+              <code>GradientBoostingClassifier</code> trained with weights <code>1 + 3y/4</code> (or the rule baseline) predicts L0–L4.
+              <code>Smoother(hold=15)</code> escalates immediately and waits 15 calm frames before de-escalating.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Feature Sandbox -->
+    <section id="sandbox" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">What-If Feature Sandbox</div>
+            <h2>Explore the Decision Boundary Live</h2>
+            <p class="section-sub">
+              Adjust any spatial or temporal feature below to test how <code>firescope_core.py</code> classifies a frame.
+            </p>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-controls">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sb-flame">Flame Area (<code>a_t</code>)</label>
+                <span id="sb-flame-val" class="mono-small">0.020</span>
+              </div>
+              <input id="sb-flame" type="range" min="0" max="0.30" step="0.002" value="0.020" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sb-smoke">Smoke Area</label>
+                <span id="sb-smoke-val" class="mono-small">0.010</span>
+              </div>
+              <input id="sb-smoke" type="range" min="0" max="0.40" step="0.005" value="0.010" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sb-overlap">Stove Overlap (<code>o_t</code>)</label>
+                <span id="sb-overlap-val" class="mono-small">0.85</span>
+              </div>
+              <input id="sb-overlap" type="range" min="0" max="1" step="0.05" value="0.85" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sb-growth">Flame Growth (<code>g_t</code> /s)</label>
+                <span id="sb-growth-val" class="mono-small">0.002</span>
+              </div>
+              <input id="sb-growth" type="range" min="-0.02" max="0.05" step="0.001" value="0.002" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sb-unattended">Unattended Duration (<code>u_t</code>)</label>
+                <span id="sb-unattended-val" class="mono-small">0s</span>
+              </div>
+              <input id="sb-unattended" type="range" min="0" max="120" step="2" value="0" />
+            </div>
+
+            <div class="slider-row inline-toggle">
+              <label for="sb-person">Person Detected in Frame (<code>p_t</code>)</label>
+              <input id="sb-person" type="checkbox" checked />
+            </div>
+          </div>
+
+          <div class="sandbox-output">
+            <div id="sb-result-card" class="severity-banner level-0">
+              <div class="sev-top">
+                <span class="sev-badge" id="sb-level-tag">L0</span>
+                <span class="sev-score">Score <strong id="sb-score">0.0</strong> / 10</span>
+              </div>
+              <div class="sev-name" id="sb-level-name">L0 No fire / controlled flame</div>
+              <div class="sev-action" id="sb-action">No action</div>
+              <div class="sev-meta">
+                <span>Engine: <strong id="sb-model-used">rule_severity</strong></span>
+              </div>
+            </div>
+
+            <div class="threshold-notes">
+              <h4>Active Threshold Reference (<code>TH</code>)</h4>
+              <ul>
+                <li><code>min_flame</code>: 0.001 &bull; <code>small_flame</code>: 0.03 &bull; <code>spread_flame</code>: 0.08 &bull; <code>room_flame</code>: 0.20</li>
+                <li><code>heavy_smoke</code>: 0.25 &bull; <code>on_stove</code>: 0.70 &bull; <code>fast_growth</code>: 0.01/s &bull; <code>unattended_long</code>: 60s</li>
+                <li><code>min_persist</code>: 0.60 (fire must be seen in &ge;60% of the last 2 s)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deploy & Plug-In Weights Section -->
+    <section id="deploy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Plug In Your Models &amp; Host Online</div>
+            <h2>Ready for Your Trained Weights &amp; Cloud Deployment</h2>
+            <p class="section-sub">
+              The status pill at the top shows which engine is active. With <code>models/best.pt</code> present (in
+              <code>webapp/models/</code> or the main project's <code>models/</code>) the site runs full YOLO inference;
+              otherwise it falls back to a colour-based demo detector.
+            </p>
+          </div>
+        </div>
+
+        <div class="deploy-grid">
+          <div class="deploy-card">
+            <h3>1. Upgrade to Full YOLO + GBM</h3>
+            <p>Place your trained weights in the <code>models/</code> directory and install the vision dependencies:</p>
+            <pre><code>mkdir -p models
+cp /path/to/best.pt models/
+cp /path/to/severity_gbm.joblib models/
+
+pip install -r requirements.txt
+python3 app.py</code></pre>
+            <p class="deploy-note">The server auto-detects <code>models/best.pt</code> and <code>models/severity_gbm.joblib</code> on startup.</p>
+          </div>
+
+          <div class="deploy-card">
+            <h3>2. Host Online (Docker / Render / HF Spaces)</h3>
+            <p>Because FireScope runs a Python backend (<code>app.py</code>), deploy it on any Python/Docker host:</p>
+            <pre><code># Build &amp; test with Docker locally
+docker build -t firescope-web .
+docker run -p 5001:5001 firescope-web
+
+# Or run with Gunicorn in production
+gunicorn -w 1 -b 0.0.0.0:$PORT app:app</code></pre>
+            <p class="deploy-note">Use 1 worker (<code>-w 1</code>) or sticky sessions so each live demo keeps its <code>TemporalTracker</code> state in memory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>FireScope</strong> &mdash; Context-Aware Kitchen Fire Severity Project</span>
+      <span>Powered by <code>firescope_core.py</code> &amp; Flask</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
