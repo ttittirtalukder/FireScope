@@ -1,0 +1,7 @@
+clip,cut-off,first human label (s),(a) Flame size only first (s),(a) Flame size only delay (s),"(b) FireScope, no persistence first (s)","(b) FireScope, no persistence delay (s)",(c) FireScope (full) first (s),(c) FireScope (full) delay (s)
+kitchen_demo.mp4,L2+,0.0,0.3,0.3,0.0,0.0,0.0,0.0
+kitchen_demo.mp4,L3+,0.0,2.7,2.7,0.0,0.0,0.0,0.0
+kitchen_fire_02.mp4,L2+,0.0,0.0,0.0,0.0,0.0,1.2,1.2
+kitchen_fire_02.mp4,L3+,0.0,176.6,176.6,0.0,0.0,1.2,1.2
+yt01_inside_edition_kitchen_fire.mp4,L2+,2.0,3.8,1.8,1.9,-0.1,1.9,-0.1
+yt01_inside_edition_kitchen_fire.mp4,L3+,4.0,3.8,-0.2,1.9,-2.1,1.9,-2.1

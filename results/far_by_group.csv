@@ -1,0 +1,10 @@
+group,version,normal frames,false alarms,FAR
+Controlled flames,(a) Flame size only,19,3,0.15789473684210525
+Controlled flames,"(b) FireScope, no persistence",19,11,0.5789473684210527
+Controlled flames,(c) FireScope (full),19,9,0.47368421052631576
+Look-alikes (no flame),(a) Flame size only,141,20,0.14184397163120568
+Look-alikes (no flame),"(b) FireScope, no persistence",141,30,0.2127659574468085
+Look-alikes (no flame),(c) FireScope (full),141,14,0.09929078014184398
+Real fires,(a) Flame size only,91,5,0.054945054945054944
+Real fires,"(b) FireScope, no persistence",91,18,0.1978021978021978
+Real fires,(c) FireScope (full),91,14,0.15384615384615385

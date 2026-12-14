@@ -15,12 +15,17 @@ import time
 from pathlib import Path
 
 import numpy as np
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
 from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent          # FireScope/webapp
 PROJECT_DIR = BASE_DIR.parent                        # FireScope (main project)
 MODELS_DIR = BASE_DIR / "models"
+# Incident reports written by demo_live.py (snapshots, clips, report.html).
+INCIDENTS_DIR = Path(os.environ.get("FIRESCOPE_INCIDENTS", PROJECT_DIR / "outputs" / "incidents"))
+# Incident snapshots can show people and rooms. If FIRESCOPE_PASSWORD is set,
+# the /incidents pages ask for it (any username works).
+INCIDENTS_PASSWORD = os.environ.get("FIRESCOPE_PASSWORD", "")
 
 # Use the main project's firescope_core.py, so the website always runs the
 # same (latest) code as demo_live.py. Falls back to a local copy if the
@@ -288,6 +293,53 @@ def index():
     return render_template("index.html")
 
 
+def _incidents_auth_ok():
+    if not INCIDENTS_PASSWORD:
+        return True
+    auth = request.authorization
+    return auth is not None and auth.password == INCIDENTS_PASSWORD
+
+
+@app.route("/incidents")
+@app.route("/incidents/")
+def incidents_home():
+    return redirect("/incidents/report.html")
+
+
+@app.route("/incidents/<path:filename>")
+def incidents_files(filename):
+    """Serve report.html, all_incidents.html, snapshots and clips.
+    send_from_directory refuses paths outside INCIDENTS_DIR."""
+    if not _incidents_auth_ok():
+        return Response("FireScope incident reports: password required.", 401,
+                        {"WWW-Authenticate": 'Basic realm="FireScope incidents"'})
+    if not (INCIDENTS_DIR / "report.html").exists():
+        return ("<h2>No incident report yet.</h2><p>Run <code>python demo_live.py</code> "
+                "from the FireScope folder; incidents appear here afterwards.</p>"
+                "<p><a href='/'>&larr; Back to FireScope</a></p>"), 404
+    if filename.lower().endswith(".csv"):
+        abort(404)   # keep the raw log private; the pages show everything needed
+    return send_from_directory(INCIDENTS_DIR, filename)
+
+
+@app.route("/api/incidents", methods=["GET"])
+def api_incidents():
+    """Latest incidents as JSON (for the home page card)."""
+    import csv
+    if not _incidents_auth_ok():
+        return jsonify({"locked": True, "incidents": []})
+    path = INCIDENTS_DIR / "incidents.csv"
+    rows = []
+    if path.exists():
+        with open(path) as f:
+            rows = list(csv.DictReader(f))
+    rows.sort(key=lambda r: r["wall_start"], reverse=True)
+    keep = ("incident_id", "wall_start", "duration_sec", "peak_level", "peak_level_name",
+            "peak_score", "recommended_action", "peak_snapshot")
+    return jsonify({"locked": False, "total": len(rows),
+                    "incidents": [{k: r.get(k, "") for k in keep} for r in rows[:5]]})
+
+
 @app.route("/api/status", methods=["GET"])
 def api_status():
     return jsonify({
@@ -302,6 +354,8 @@ def api_status():
         "frame_features": fc.FRAME_FEATURES,
         "temporal_features": fc.TEMPORAL_FEATURES,
         "detector_results": DETECTOR_RESULTS,
+        "incidents_available": (INCIDENTS_DIR / "report.html").exists(),
+        "incidents_protected": bool(INCIDENTS_PASSWORD),
     })
 
 
@@ -435,4 +489,8 @@ def api_evaluate_features():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
+    report = INCIDENTS_DIR / "report.html"
+    print(f"[FireScope] Incident reports folder: {INCIDENTS_DIR}")
+    print(f"[FireScope] report.html {'found' if report.exists() else 'NOT found yet (run demo_live.py first)'}")
+    print(f"[FireScope] Open http://localhost:{port}/incidents to see the fire log")
     app.run(host="0.0.0.0", port=port, debug=False)

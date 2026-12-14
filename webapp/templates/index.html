@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FireScope — Context-Aware Kitchen Fire Severity Detection</title>
+  <title>FireScope — Smart Fire Alerts for Your Kitchen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
 </head>
-<body>
+<body class="mode-tech">
   <!-- Top Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -24,14 +24,24 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#demo">Live Demo</a>
+        <div class="v-tech"><a href="#demo">Live Demo</a>
         <a href="#results">Results</a>
         <a href="#severity">Severity Levels</a>
         <a href="#architecture">Pipeline</a>
         <a href="#sandbox">Sandbox</a>
-        <a href="#deploy">Host &amp; Weights</a>
+        <a href="#incidents">Incidents</a>
+        <a href="#deploy">Host &amp; Weights</a></div><div class="v-simple"><a href="#demo">Try It</a>
+        <a href="#severity">Levels</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#results">Results</a>
+        <a href="#sandbox">What If?</a>
+        <a href="#incidents">Fire Log</a></div>
+        <a href="#about">About</a>
       </nav>
 
+      <button type="button" id="mode-toggle" class="mode-toggle" aria-pressed="false" title="Switch between simple and technical wording">
+        <span class="mt-opt mt-tech">Technical</span><span class="mt-opt mt-simple">Simple</span>
+      </button>
       <div id="engine-status-pill" class="status-pill status-demo" title="Inference engine status">
         <span class="status-dot"></span>
         <span id="engine-status-text">Checking engine...</span>
@@ -44,20 +54,26 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Real-Time Kitchen Safety &amp; Temporal Vision</div>
-          <h1>Distinguish a <span>controlled stove flame</span> from an unattended emergency.</h1>
+          <div class="eyebrow"><span class="v-tech">Real-Time Kitchen Safety &amp; Temporal Vision</span><span class="v-simple">A smarter fire alarm for kitchens</span></div>
+          <h1 class="only-tech">Distinguish a <span>controlled stove flame</span> from an unattended emergency.</h1>
+          <h1 class="only-simple">Tells a <span>normal cooking flame</span> apart from a real emergency.</h1>
           <p class="hero-lead">
-            FireScope combines dual YOLO object detection with a 5-second temporal feature tracker and
+            <span class="v-tech">FireScope combines dual YOLO object detection with a 5-second temporal feature tracker and
             cost-sensitive severity classification (<strong>L0–L4</strong>) so benign cooking stays calm
-            while unattended or spreading fires escalate immediately.
+            while unattended or spreading fires escalate immediately.</span><span class="v-simple">Smoke alarms beep at burnt toast but can’t tell you how serious a fire is. FireScope watches a
+            kitchen camera, notices whether anyone is there and whether the fire is growing, and rates the danger
+            from <strong>Level 0 (all fine)</strong> to <strong>Level 4 (call the fire department now)</strong>,
+            with a clear instruction for each level.</span>
           </p>
           <div class="hero-actions">
-            <a href="#demo" class="btn btn-primary">Launch Interactive Demo</a>
+            <div class="v-tech"><a href="#demo" class="btn btn-primary">Launch Interactive Demo</a>
             <a href="#sandbox" class="btn btn-secondary">Try Feature Sandbox</a>
-            <a href="#deploy" class="btn btn-ghost">Plug In Weights &rarr;</a>
+            <a href="#deploy" class="btn btn-ghost">Plug In Weights &rarr;</a></div><div class="v-simple"><a href="#demo" class="btn btn-primary">Try the demo</a>
+            <a href="#severity" class="btn btn-secondary">See the 5 danger levels</a>
+            <a href="#architecture" class="btn btn-ghost">How it works &rarr;</a></div>
           </div>
           <div class="hero-metrics">
-            <div class="metric-chip">
+            <div class="v-tech"><div class="metric-chip">
               <span class="metric-val">0.771</span>
               <span class="metric-lbl">Detector mAP@0.5 (test)</span>
             </div>
@@ -76,33 +92,48 @@
             <div class="metric-chip">
               <span class="metric-val">15f</span>
               <span class="metric-lbl">Hysteresis Hold</span>
+            </div></div><div class="v-simple"><div class="metric-chip">
+              <span class="metric-val">5</span>
+              <span class="metric-lbl">Danger levels, each with an action</span>
             </div>
+            <div class="metric-chip">
+              <span class="metric-val">77/100</span>
+              <span class="metric-lbl">Fire &amp; smoke detection score</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">29,000+</span>
+              <span class="metric-lbl">Photos it learned and was tested on</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val">Real time</span>
+              <span class="metric-lbl">Runs on an ordinary laptop</span>
+            </div></div>
           </div>
         </div>
 
         <div class="hero-card">
           <div class="hero-card-header">
-            <span class="mono-tag">firescope_core.py</span>
-            <span class="badge-live">LIVE ENGINE</span>
+            <span class="mono-tag"><span class="v-tech">firescope_core.py</span><span class="v-simple">Example: what FireScope shows</span></span>
+            <span class="badge-live"><span class="v-tech">LIVE ENGINE</span><span class="v-simple">EXAMPLE</span></span>
           </div>
           <div class="hero-preview-box">
             <div class="preview-hud">
-              <div class="preview-level level-2">L2 Unattended or growing</div>
+              <div class="preview-level level-2"><span class="v-tech">L2 Unattended or growing</span><span class="v-simple">Level 2 — Nobody watching the fire</span></div>
               <div class="preview-score">Score <strong>5.0</strong> / 10</div>
             </div>
             <div class="preview-scene">
-              <div class="roi-stove"><span>stove ROI (COCO 69)</span></div>
-              <div class="roi-fire"><span>fire 0.89</span></div>
-              <div class="roi-smoke"><span>smoke 0.74</span></div>
-              <div class="roi-note">person: absent (62s)</div>
+              <div class="roi-stove"><span><span class="v-tech">stove ROI (COCO 69)</span><span class="v-simple">stove</span></span></div>
+              <div class="roi-fire"><span><span class="v-tech">fire 0.89</span><span class="v-simple">fire</span></span></div>
+              <div class="roi-smoke"><span><span class="v-tech">smoke 0.74</span><span class="v-simple">smoke</span></span></div>
+              <div class="roi-note"><span class="v-tech">person: absent (62s)</span><span class="v-simple">nobody in the kitchen for 62 s</span></div>
             </div>
-            <div class="preview-action">
-              Action: <span>Alert occupant - extinguish (lid / Class K for oil)</span>
-            </div>
+            <div class="preview-action only-tech">Action: <span>Alert occupant - extinguish (lid / Class K for oil)</span></div>
+            <div class="preview-action only-simple">What to do: <span>Go back and put it out (cover the pan with a lid)</span></div>
           </div>
           <div class="hero-card-footer">
-            <code>S_t = 2.5 * &Sigma;_k k * P(k)</code>
-            <span>Cost weight &alpha; = 3.0</span>
+            <div class="v-tech"><code>S_t = 2.5 * &Sigma;_k k * P(k)</code>
+            <span>Cost weight &alpha; = 3.0</span></div><div class="v-simple"><span>Updates several times a second</span>
+            <span>Video stays on your computer</span></div>
           </div>
         </div>
       </div>
@@ -113,11 +144,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Interactive Demo Studio</div>
-            <h2>Test FireScope Live in Your Browser</h2>
+            <div class="eyebrow"><span class="v-tech">Interactive Demo Studio</span><span class="v-simple">Try it yourself</span></div>
+            <h2><span class="v-tech">Test FireScope Live in Your Browser</span><span class="v-simple">See FireScope in action</span></h2>
             <p class="section-sub">
-              Every mode below feeds detections directly through the real Python <code>firescope_core.py</code>
-              temporal tracker, smoother, and severity engine on the Flask backend.
+              <span class="v-tech">Every mode below feeds detections directly through the real Python <code>firescope_core.py</code>
+              temporal tracker, smoother, and severity engine on the Flask backend.</span><span class="v-simple">Pick an example kitchen scene, upload your own photo or video, or point your camera at a candle.
+              The panel on the right shows what FireScope notices and how dangerous it thinks the situation is.</span>
             </p>
           </div>
           <div id="demo-mode-banner" class="mode-notice">
@@ -128,13 +160,13 @@
         <!-- Tabs -->
         <div class="tabs" role="tablist">
           <button class="tab-btn active" data-tab="simulator" role="tab" aria-selected="true">
-            1. Kitchen Scenario Simulator
+            <span class="v-tech">1. Kitchen Scenario Simulator</span><span class="v-simple">1. Example scenes</span>
           </button>
           <button class="tab-btn" data-tab="upload" role="tab" aria-selected="false">
-            2. Upload Video / Image
+            <span class="v-tech">2. Upload Video / Image</span><span class="v-simple">2. Your photo or video</span>
           </button>
           <button class="tab-btn" data-tab="webcam" role="tab" aria-selected="false">
-            3. Live Webcam
+            <span class="v-tech">3. Live Webcam</span><span class="v-simple">3. Your camera</span>
           </button>
         </div>
 
@@ -144,22 +176,22 @@
             <!-- Tab 1 Controls: Simulator -->
             <div class="tab-controls active" data-tab-panel="simulator">
               <div class="scenario-pills" id="scenario-pills">
-                <button class="scenario-btn active" data-scenario="l0">L0: Controlled Simmer</button>
-                <button class="scenario-btn" data-scenario="l1">L1: Attended Pan Flare</button>
-                <button class="scenario-btn" data-scenario="l2">L2: Unattended Oil Fire</button>
-                <button class="scenario-btn" data-scenario="l3">L3: Spreading Counter Fire</button>
-                <button class="scenario-btn" data-scenario="l4">L4: Room Involvement</button>
+                <button class="scenario-btn active" data-scenario="l0"><span class="v-tech">L0: Controlled Simmer</span><span class="v-simple">Normal cooking</span></button>
+                <button class="scenario-btn" data-scenario="l1"><span class="v-tech">L1: Attended Pan Flare</span><span class="v-simple">Pan flares up (someone there)</span></button>
+                <button class="scenario-btn" data-scenario="l2"><span class="v-tech">L2: Unattended Oil Fire</span><span class="v-simple">Pan fire, nobody there</span></button>
+                <button class="scenario-btn" data-scenario="l3"><span class="v-tech">L3: Spreading Counter Fire</span><span class="v-simple">Fire spreading</span></button>
+                <button class="scenario-btn" data-scenario="l4"><span class="v-tech">L4: Room Involvement</span><span class="v-simple">Whole room on fire</span></button>
               </div>
               <div class="sim-quick-toggles">
                 <label class="toggle-chip">
                   <input type="checkbox" id="sim-person-toggle" checked />
-                  <span>Person Present</span>
+                  <span><span class="v-tech">Person Present</span><span class="v-simple">Someone in the kitchen</span></span>
                 </label>
                 <label class="toggle-chip">
-                  <span>Flame Intensity</span>
+                  <span><span class="v-tech">Flame Intensity</span><span class="v-simple">Fire size</span></span>
                   <input type="range" id="sim-intensity" min="0.2" max="2.2" step="0.1" value="1.0" />
                 </label>
-                <button class="btn btn-sm btn-secondary" id="sim-reset-btn">Reset Tracker</button>
+                <button class="btn btn-sm btn-secondary" id="sim-reset-btn"><span class="v-tech">Reset Tracker</span><span class="v-simple">Start over</span></button>
               </div>
             </div>
 
@@ -167,45 +199,66 @@
             <div class="tab-controls" data-tab-panel="upload">
               <div class="upload-bar">
                 <label class="btn btn-primary btn-sm file-label">
-                  Choose Image or Video (.mp4 / .webm / .jpg / .png)
+                  <span class="v-tech">Choose Image or Video (.mp4 / .webm / .jpg / .png)</span><span class="v-simple">Choose a photo or video</span>
                   <input type="file" id="media-upload-input" accept="image/*,video/*" hidden />
                 </label>
                 <button class="btn btn-secondary btn-sm" id="upload-play-btn" disabled>Pause</button>
-                <label class="toggle-chip" id="upload-person-wrap" title="Used in Demo Heuristic mode when COCO person detector isn't loaded">
+                <label class="toggle-chip" id="upload-person-wrap" title="Pretend someone is in the kitchen">
                   <input type="checkbox" id="upload-person-toggle" />
-                  <span>Simulate Person Present</span>
+                  <span><span class="v-tech">Simulate Person Present</span><span class="v-simple">Pretend someone is in the kitchen</span></span>
                 </label>
-                <button class="btn btn-ghost btn-sm" id="reset-roi-btn">Reset Stove ROI</button>
+                <button class="btn btn-ghost btn-sm" id="reset-roi-btn"><span class="v-tech">Reset Stove ROI</span><span class="v-simple">Clear stove box</span></button>
               </div>
-              <p class="hint-text">Tip: Click and drag on the canvas to set a custom Stove ROI box (like <code>--stove X1 Y1 X2 Y2</code>).</p>
+              <p class="hint-text"><span class="v-tech">Tip: Click and drag on the canvas to set a custom Stove ROI box (like <code>--stove X1 Y1 X2 Y2</code>).</span><span class="v-simple">Tip: drag a box around the stove in the picture, so FireScope knows where cooking flames are expected.</span></p>
             </div>
 
             <!-- Tab 3 Controls: Webcam -->
             <div class="tab-controls" data-tab-panel="webcam">
               <div class="upload-bar">
-                <button class="btn btn-primary btn-sm" id="webcam-start-btn">Start Webcam</button>
+                <button class="btn btn-primary btn-sm" id="webcam-start-btn"><span class="v-tech">Start Webcam</span><span class="v-simple">Turn on camera</span></button>
                 <button class="btn btn-secondary btn-sm" id="webcam-stop-btn" disabled>Stop</button>
                 <label class="toggle-chip">
                   <input type="checkbox" id="webcam-person-toggle" checked />
-                  <span>Simulate Person Present</span>
+                  <span><span class="v-tech">Simulate Person Present</span><span class="v-simple">Pretend someone is in the kitchen</span></span>
                 </label>
               </div>
-              <p class="hint-text">Frames stay local on your machine. Hold a warm light/flame or test clip in front of the camera to trigger detections.</p>
+              <p class="hint-text"><span class="v-tech">Frames stay local on your machine. Hold a warm light/flame or test clip in front of the camera to trigger detections.</span><span class="v-simple">Your video is not saved or shared. Try holding up a lighter, a candle, or a fire video on your phone.</span></p>
             </div>
 
             <!-- Shared Canvas Viewport -->
             <div class="canvas-wrapper">
               <canvas id="demo-canvas" width="640" height="360"></canvas>
               <video id="hidden-video" playsinline muted style="display:none;"></video>
+              <div class="ytbar" id="ytbar" hidden>
+                <div class="yt-progress" id="yt-progress" role="slider" tabindex="0" aria-label="Video position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="yt-buffer" id="yt-buffer"></div><div class="yt-played" id="yt-played"></div><div class="yt-knob" id="yt-knob"></div>
+                  <div class="yt-tip" id="yt-tip">0:00</div>
+                </div>
+                <div class="yt-row">
+                  <button type="button" class="yt-btn" id="yt-play" aria-label="Play or pause">
+                    <svg viewBox="0 0 24 24" class="yt-ico-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+                    <svg viewBox="0 0 24 24" class="yt-ico-play"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="yt-btn" id="yt-back" aria-label="Back 10 seconds" title="Back 10 s (&larr;)">
+                    <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/><text x="12" y="16.5" font-size="7" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg>
+                  </button>
+                  <button type="button" class="yt-btn" id="yt-fwd" aria-label="Forward 10 seconds" title="Forward 10 s (&rarr;)">
+                    <svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z" fill="currentColor"/><text x="12" y="16.5" font-size="7" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg>
+                  </button>
+                  <span class="yt-time" id="yt-time">0:00 / 0:00</span>
+                  <span class="yt-spacer"></span>
+                  <button type="button" class="yt-btn yt-speed" id="yt-speed" title="Playback speed">1&times;</button>
+                </div>
+              </div>
               <div id="canvas-empty-overlay" class="canvas-empty hidden">
-                Select an image/video file or start your webcam above to run FireScope analysis.
+                Choose a photo or video, or turn on your camera above.
               </div>
             </div>
 
             <!-- Risk Timeline Chart -->
             <div class="timeline-card">
               <div class="timeline-header">
-                <span>Temporal Risk Score History (0–10)</span>
+                <span><span class="v-tech">Temporal Risk Score History (0–10)</span><span class="v-simple">Danger score over time (0 = safe, 10 = emergency)</span></span>
                 <span id="fps-readout" class="mono-small">0.0 FPS</span>
               </div>
               <canvas id="risk-chart" width="640" height="90"></canvas>
@@ -222,58 +275,58 @@
               <div class="sev-name" id="live-level-name">L0 No fire / controlled flame</div>
               <div class="sev-action" id="live-action">No action</div>
               <div class="sev-meta">
-                <span>Raw: <strong id="live-raw-level">L0</strong></span>
+                <span><span class="v-tech">Raw: </span><span class="v-simple">Right now: </span><strong id="live-raw-level">L0</strong></span>
                 <span>Mode: <strong id="live-infer-mode">sim</strong></span>
               </div>
             </div>
 
             <div class="telemetry-group">
-              <h3>Per-Frame Features</h3>
+              <h3><span class="v-tech">Per-Frame Features</span><span class="v-simple">What the camera sees right now</span></h3>
               <div class="feat-list" id="frame-feat-list">
                 <div class="feat-row" data-feat="flame_area">
-                  <div class="feat-label"><span>flame_area (a_t)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-label"><span><span class="v-tech">flame_area (a_t)</span><span class="v-simple">Fire size (share of picture)</span></span><span class="feat-val">0.000</span></div>
                   <div class="feat-bar"><div class="feat-fill"></div></div>
                 </div>
                 <div class="feat-row" data-feat="smoke_area">
-                  <div class="feat-label"><span>smoke_area</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-label"><span><span class="v-tech">smoke_area</span><span class="v-simple">Smoke (share of picture)</span></span><span class="feat-val">0.000</span></div>
                   <div class="feat-bar"><div class="feat-fill smoke"></div></div>
                 </div>
                 <div class="feat-row" data-feat="stove_overlap">
-                  <div class="feat-label"><span>stove_overlap (o_t)</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-label"><span><span class="v-tech">stove_overlap (o_t)</span><span class="v-simple">Fire is on the stove</span></span><span class="feat-val">0.00</span></div>
                   <div class="feat-bar"><div class="feat-fill stove"></div></div>
                 </div>
                 <div class="feat-row" data-feat="person">
-                  <div class="feat-label"><span>person (p_t)</span><span class="feat-val">0</span></div>
+                  <div class="feat-label"><span><span class="v-tech">person (p_t)</span><span class="v-simple">Someone in the kitchen (1 = yes)</span></span><span class="feat-val">0</span></div>
                   <div class="feat-bar"><div class="feat-fill person"></div></div>
                 </div>
                 <div class="feat-row" data-feat="fire_conf">
-                  <div class="feat-label"><span>fire_conf</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-label"><span><span class="v-tech">fire_conf</span><span class="v-simple">How sure it is that it’s fire</span></span><span class="feat-val">0.00</span></div>
                   <div class="feat-bar"><div class="feat-fill"></div></div>
                 </div>
               </div>
             </div>
 
             <div class="telemetry-group">
-              <h3>Temporal Features (5s Window)</h3>
+              <h3><span class="v-tech">Temporal Features (5s Window)</span><span class="v-simple">What changed in the last few seconds</span></h3>
               <div class="feat-list" id="temporal-feat-list">
                 <div class="feat-row" data-feat="growth">
-                  <div class="feat-label"><span>growth (g_t /s)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-label"><span><span class="v-tech">growth (g_t /s)</span><span class="v-simple">Fire getting bigger</span></span><span class="feat-val">0.000</span></div>
                   <div class="feat-bar"><div class="feat-fill"></div></div>
                 </div>
                 <div class="feat-row" data-feat="flicker">
-                  <div class="feat-label"><span>flicker (&phi;_t)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-label"><span><span class="v-tech">flicker (&phi;_t)</span><span class="v-simple">Flickering</span></span><span class="feat-val">0.000</span></div>
                   <div class="feat-bar"><div class="feat-fill"></div></div>
                 </div>
                 <div class="feat-row" data-feat="smoke_trend">
-                  <div class="feat-label"><span>smoke_trend (/s)</span><span class="feat-val">0.000</span></div>
+                  <div class="feat-label"><span><span class="v-tech">smoke_trend (/s)</span><span class="v-simple">Smoke building up</span></span><span class="feat-val">0.000</span></div>
                   <div class="feat-bar"><div class="feat-fill smoke"></div></div>
                 </div>
                 <div class="feat-row" data-feat="unattended_sec">
-                  <div class="feat-label"><span>unattended_sec (u_t)</span><span class="feat-val">0.0s</span></div>
+                  <div class="feat-label"><span><span class="v-tech">unattended_sec (u_t)</span><span class="v-simple">Fire left alone for</span></span><span class="feat-val">0.0s</span></div>
                   <div class="feat-bar"><div class="feat-fill warn"></div></div>
                 </div>
                 <div class="feat-row" data-feat="fire_persist">
-                  <div class="feat-label"><span>fire_persist</span><span class="feat-val">0.00</span></div>
+                  <div class="feat-label"><span><span class="v-tech">fire_persist</span><span class="v-simple">Fire seen steadily (not a flash)</span></span><span class="feat-val">0.00</span></div>
                   <div class="feat-bar"><div class="feat-fill"></div></div>
                 </div>
               </div>
@@ -288,20 +341,32 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Measured Results</div>
-            <h2>Fire &amp; Smoke Detector Performance</h2>
+            <div class="eyebrow">How well it works</div>
+            <h2>Tested on thousands of photos and a real fire</h2>
             <p class="section-sub">
-              YOLOv8n fine-tuned for 25 epochs on a merged dataset (D-Fire, Home Fire, kitchen safety):
-              19,992 training, 3,214 validation and 5,657 held-out test images. Trained on an Apple M4 (MPS).
+              FireScope’s camera model learned from about 20,000 labelled photos of fire and smoke, then was
+              checked on 5,657 photos it had never seen. Scores are out of 100 (higher is better).
             </p>
           </div>
         </div>
         <div class="hero-metrics">
-          <div class="metric-chip"><span class="metric-val">0.771</span><span class="metric-lbl">mAP@0.5</span></div>
-          <div class="metric-chip"><span class="metric-val">0.447</span><span class="metric-lbl">mAP@0.5:0.95</span></div>
-          <div class="metric-chip"><span class="metric-val">0.738</span><span class="metric-lbl">Fire AP@0.5</span></div>
-          <div class="metric-chip"><span class="metric-val">0.804</span><span class="metric-lbl">Smoke AP@0.5</span></div>
-          <div class="metric-chip"><span class="metric-val">~0.8 ms</span><span class="metric-lbl">Inference per image</span></div>
+          <div style="display:contents"><div class="metric-chip"><span class="metric-val">77</span><span class="metric-lbl">Overall detection score</span></div>
+          <div class="metric-chip"><span class="metric-val">74</span><span class="metric-lbl">Finding fire</span></div>
+          <div class="metric-chip"><span class="metric-val">80</span><span class="metric-lbl">Finding smoke</span></div>
+          <div class="metric-chip"><span class="metric-val">&lt; 1 ms</span><span class="metric-lbl">Time per photo on a laptop</span></div></div>
+        </div>
+        <div class="levels-grid" style="margin-top:24px">
+          <article class="level-card level-4">
+            <h3>Real fire test</h3>
+            <img src="{{ url_for('static', filename='img/nist_peak.png') }}" alt="Large kitchen fire with a red box drawn around the flames by FireScope" style="width:100%;border-radius:8px;margin:8px 0" onerror="this.style.display='none'">
+            <p>We played a full-scale kitchen fire filmed by the U.S. National Institute of Standards and Technology (NIST).
+            FireScope raised its highest level, <strong>Level 4: call the fire department now</strong>, as the fire filled the room.</p>
+          </article>
+          <article class="level-card level-1">
+            <h3>About the score</h3>
+            <p>The detection score is a standard measure used for camera models (called mAP). It rewards finding the fire
+            <em>and</em> drawing the box in the right place. 77 out of 100 is solid for a small, fast model that runs on a laptop.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -311,11 +376,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Graduated Response Framework</div>
-            <h2>Five Severity Levels (L0–L4)</h2>
+            <div class="eyebrow"><span class="v-tech">Graduated Response Framework</span><span class="v-simple">Not just “fire” or “no fire”</span></div>
+            <h2><span class="v-tech">Five Severity Levels (L0–L4)</span><span class="v-simple">Five danger levels, each with a clear action</span></h2>
             <p class="section-sub">
-              Defined directly in <code>firescope_core.py</code> with cost-sensitive weights so
-              under-predicting dangerous emergencies is penalized up to 4&times; more heavily.
+              <span class="v-tech">Defined directly in <code>firescope_core.py</code> with cost-sensitive weights so
+              under-predicting dangerous emergencies is penalized up to 4&times; more heavily.</span><span class="v-simple">The levels follow how firefighters describe a fire’s stage and spread. FireScope is built to be careful:
+              missing a real emergency is treated as far worse than a false alarm.</span>
             </p>
           </div>
         </div>
@@ -324,51 +390,51 @@
           <article class="level-card level-0">
             <div class="level-head">
               <span class="level-pill">L0</span>
-              <span class="level-score">0.0 / 10</span>
+              <span class="level-score"><span class="v-tech">0.0 / 10</span><span class="v-simple">Level 0</span></span>
             </div>
-            <h3>No fire / controlled flame</h3>
-            <p>No active flame, or a small controlled burner flame (<code>a_t &lt; 0.03</code>) overlapping the stove (<code>o_t &ge; 0.7</code>) while attended or briefly unattended.</p>
+            <h3><span class="v-tech">No fire / controlled flame</span><span class="v-simple">All fine</span></h3>
+            <p><span class="v-tech">No active flame, or a small controlled burner flame (<code>a_t &lt; 0.03</code>) overlapping the stove (<code>o_t &ge; 0.7</code>) while attended or briefly unattended.</span><span class="v-simple">No fire, or a normal flame on the stove while cooking.</span></p>
             <div class="level-action"><strong>Action:</strong> No action</div>
           </article>
 
           <article class="level-card level-1">
             <div class="level-head">
               <span class="level-pill">L1</span>
-              <span class="level-score">2.5 / 10</span>
+              <span class="level-score"><span class="v-tech">2.5 / 10</span><span class="v-simple">Level 1</span></span>
             </div>
-            <h3>Small fire, attended</h3>
-            <p>Small active flame with an occupant present in the kitchen, or a controlled stove flame unattended for &ge; 60s.</p>
+            <h3><span class="v-tech">Small fire, attended</span><span class="v-simple">Small fire, someone is there</span></h3>
+            <p><span class="v-tech">Small active flame with an occupant present in the kitchen, or a controlled stove flame unattended for &ge; 60s.</span><span class="v-simple">A small fire with a person nearby, or a stove left on with nobody around for over a minute.</span></p>
             <div class="level-action"><strong>Action:</strong> Keep watching</div>
           </article>
 
           <article class="level-card level-2">
             <div class="level-head">
               <span class="level-pill">L2</span>
-              <span class="level-score">5.0 / 10</span>
+              <span class="level-score"><span class="v-tech">5.0 / 10</span><span class="v-simple">Level 2</span></span>
             </div>
-            <h3>Unattended or growing</h3>
-            <p>Flame present with no person detected, or attended small flame showing rapid growth (<code>g_t &ge; 0.01/s</code>) or long unattended duration.</p>
-            <div class="level-action"><strong>Action:</strong> Alert occupant — extinguish (lid / Class K for oil)</div>
+            <h3><span class="v-tech">Unattended or growing</span><span class="v-simple">Nobody watching, or growing</span></h3>
+            <p><span class="v-tech">Flame present with no person detected, or attended small flame showing rapid growth (<code>g_t &ge; 0.01/s</code>) or long unattended duration.</span><span class="v-simple">A fire with no one in the kitchen, or a small fire that is getting bigger quickly.</span></p>
+            <div class="level-action"><strong>Action:</strong> <span class="v-tech">Alert occupant — extinguish (lid / Class K for oil)</span><span class="v-simple">Go back and put it out (cover a pan with a lid; never use water on oil)</span></div>
           </article>
 
           <article class="level-card level-3">
             <div class="level-head">
               <span class="level-pill">L3</span>
-              <span class="level-score">7.5 / 10</span>
+              <span class="level-score"><span class="v-tech">7.5 / 10</span><span class="v-simple">Level 3</span></span>
             </div>
-            <h3>Spreading in room</h3>
-            <p>Flame area exceeds <code>0.08</code>, heavy smoke (<code>&ge; 0.25</code>), or non-stove fire (<code>o_t &lt; 0.3</code>) with <code>a_t &ge; 0.03</code>.</p>
-            <div class="level-action"><strong>Action:</strong> Evacuate — CALL FIRE DEPARTMENT</div>
+            <h3><span class="v-tech">Spreading in room</span><span class="v-simple">Spreading</span></h3>
+            <p><span class="v-tech">Flame area exceeds <code>0.08</code>, heavy smoke (<code>&ge; 0.25</code>), or non-stove fire (<code>o_t &lt; 0.3</code>) with <code>a_t &ge; 0.03</code>.</span><span class="v-simple">The fire is bigger than a pan, is away from the stove, or there is heavy smoke.</span></p>
+            <div class="level-action"><strong>Action:</strong> <span class="v-tech">Evacuate — CALL FIRE DEPARTMENT</span><span class="v-simple">Get out and call the fire department</span></div>
           </article>
 
           <article class="level-card level-4">
             <div class="level-head">
               <span class="level-pill">L4</span>
-              <span class="level-score">10.0 / 10</span>
+              <span class="level-score"><span class="v-tech">10.0 / 10</span><span class="v-simple">Level 4</span></span>
             </div>
-            <h3>Room involvement</h3>
-            <p>Large-scale fire covering at least <code>20%</code> of the camera view (<code>a_t &ge; 0.20</code>), requiring immediate emergency dispatch.</p>
-            <div class="level-action"><strong>Action:</strong> EMERGENCY — CALL FIRE DEPARTMENT NOW</div>
+            <h3><span class="v-tech">Room involvement</span><span class="v-simple">Room on fire</span></h3>
+            <p><span class="v-tech">Large-scale fire covering at least <code>20%</code> of the camera view (<code>a_t &ge; 0.20</code>), requiring immediate emergency dispatch.</span><span class="v-simple">Fire fills a large part of the room (a fifth of the camera view or more).</span></p>
+            <div class="level-action"><strong>Action:</strong> <span class="v-tech">EMERGENCY — CALL FIRE DEPARTMENT NOW</span><span class="v-simple">Emergency: get out and call the fire department now</span></div>
           </article>
         </div>
       </div>
@@ -379,10 +445,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">System Architecture</div>
-            <h2>How FireScope Works Under the Hood</h2>
+            <div class="eyebrow"><span class="v-tech">System Architecture</span><span class="v-simple">How it works</span></div>
+            <h2><span class="v-tech">How FireScope Works Under the Hood</span><span class="v-simple">Four simple steps, many times a second</span></h2>
             <p class="section-sub">
-              A lightweight two-stage vision and temporal reasoning pipeline designed to run in real time on a laptop GPU or CPU.
+              <span class="v-tech">A lightweight two-stage vision and temporal reasoning pipeline designed to run in real time on a laptop GPU or CPU.</span><span class="v-simple">FireScope works with one ordinary camera. No extra sensors are needed.</span>
             </p>
           </div>
         </div>
@@ -390,37 +456,26 @@
         <div class="pipeline-grid">
           <div class="pipe-card">
             <div class="pipe-num">01</div>
-            <h3>Dual YOLO Detection</h3>
-            <p>
-              Runs a fine-tuned YOLOv8n (<code>best.pt</code>, merged D-Fire + Home Fire + kitchen data) for <code>fire</code> and <code>smoke</code>
-              alongside pretrained COCO (<code>yolov8n.pt</code>) for <code>person</code> (class 0), <code>oven</code> (class 69) or a fixed stove ROI,
-              and cats/dogs (shown only; fire on a pet still counts as fire).
-            </p>
+            <h3><span class="v-tech">Dual YOLO Detection</span><span class="v-simple">It looks</span></h3>
+            <p><span class="v-tech">Fine-tuned YOLOv8n (<code>best.pt</code>, merged D-Fire + Home Fire + kitchen data) for <code>fire</code>/<code>smoke</code>, plus COCO <code>yolov8n.pt</code> for <code>person</code> (0), <code>oven</code> (69) or a fixed stove ROI, and cat/dog (display only).</span><span class="v-simple">An AI camera model spots fire and smoke in each picture. A second model spots people,
+              the stove, and pets (pets get a purple box, and a fire near a pet still counts as fire).</span></p>
           </div>
           <div class="pipe-card">
             <div class="pipe-num">02</div>
-            <h3>Spatial Context Features</h3>
-            <p>
-              Computes normalized <code>flame_area</code>, <code>smoke_area</code>, <code>stove_overlap</code> (fraction of flame inside the stove box),
-              <code>person</code> presence, and peak <code>fire_conf</code> per frame.
-            </p>
+            <h3><span class="v-tech">Spatial Context Features</span><span class="v-simple">It measures</span></h3>
+            <p><span class="v-tech">Per frame: <code>flame_area</code> a<sub>t</sub>, <code>smoke_area</code>, <code>stove_overlap</code> o<sub>t</sub>, <code>person</code> p<sub>t</sub>, peak <code>fire_conf</code>.</span><span class="v-simple">How big the fire is, how much smoke there is, whether the fire is on the stove, and whether anyone is in the kitchen.</span></p>
           </div>
           <div class="pipe-card">
             <div class="pipe-num">03</div>
-            <h3>5s Sliding Window Tracker</h3>
-            <p>
-              <code>TemporalTracker</code> buffers 5 seconds of history to extract <code>growth</code> rate,
-              <code>flicker</code> (coefficient of variation), <code>smoke_trend</code>, <code>unattended_sec</code>, and <code>fire_persist</code>
-              (share of the last 2 s with fire; brief flashes below 0.6 are ignored unless smoke is heavy).
-            </p>
+            <h3><span class="v-tech">5s Sliding Window Tracker</span><span class="v-simple">It watches over time</span></h3>
+            <p><span class="v-tech"><code>TemporalTracker</code> (5 s window): <code>growth</code> g<sub>t</sub>, <code>flicker</code> &phi;<sub>t</sub>, <code>smoke_trend</code>, <code>unattended_sec</code> u<sub>t</sub>, <code>fire_persist</code> &pi;<sub>t</sub> over 2 s (suppress if &pi;<sub>t</sub> &lt; 0.6 unless smoke &ge; 0.25).</span><span class="v-simple">It compares the last few seconds: is the fire growing, is smoke building up, how long has it been left alone?
+              Brief flashes (like a reflection or a moving tail) are ignored; a real fire keeps burning.</span></p>
           </div>
           <div class="pipe-card">
             <div class="pipe-num">04</div>
-            <h3>Cost-Sensitive Classifier + Smoother</h3>
-            <p>
-              <code>GradientBoostingClassifier</code> trained with weights <code>1 + 3y/4</code> (or the rule baseline) predicts L0–L4.
-              <code>Smoother(hold=15)</code> escalates immediately and waits 15 calm frames before de-escalating.
-            </p>
+            <h3><span class="v-tech">Cost-Sensitive Classifier + Smoother</span><span class="v-simple">It decides and tells you</span></h3>
+            <p><span class="v-tech">Gradient boosting with weights <code>1 + 3y/4</code> (or the rule baseline) predicts L0–L4; S<sub>t</sub> = 2.5&middot;&Sigma;k&middot;P(k); <code>Smoother(hold=15)</code>; incident logger with snapshots, pre-roll clip and HTML report.</span><span class="v-simple">It picks a danger level and the action to take. Alarms go up immediately but only come down once things have
+              stayed calm, and every fire is saved to a log with photos and a short video.</span></p>
           </div>
         </div>
       </div>
@@ -431,10 +486,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">What-If Feature Sandbox</div>
-            <h2>Explore the Decision Boundary Live</h2>
+            <div class="eyebrow"><span class="v-tech">What-If Feature Sandbox</span><span class="v-simple">What if…?</span></div>
+            <h2><span class="v-tech">Explore the Decision Boundary Live</span><span class="v-simple">Move the sliders and see the danger level change</span></h2>
             <p class="section-sub">
-              Adjust any spatial or temporal feature below to test how <code>firescope_core.py</code> classifies a frame.
+              <span class="v-tech">Adjust any spatial or temporal feature below to test how <code>firescope_core.py</code> classifies a frame.</span><span class="v-simple">Try it: make the fire bigger, move it off the stove, or take the person out of the kitchen.</span>
             </p>
           </div>
         </div>
@@ -443,7 +498,7 @@
           <div class="sandbox-controls">
             <div class="slider-row">
               <div class="slider-head">
-                <label for="sb-flame">Flame Area (<code>a_t</code>)</label>
+                <label for="sb-flame"><span class="v-tech">Flame Area (<code>a_t</code>)</span><span class="v-simple">Fire size (share of picture)</span></label>
                 <span id="sb-flame-val" class="mono-small">0.020</span>
               </div>
               <input id="sb-flame" type="range" min="0" max="0.30" step="0.002" value="0.020" />
@@ -451,7 +506,7 @@
 
             <div class="slider-row">
               <div class="slider-head">
-                <label for="sb-smoke">Smoke Area</label>
+                <label for="sb-smoke"><span class="v-tech">Smoke Area</span><span class="v-simple">Smoke (share of picture)</span></label>
                 <span id="sb-smoke-val" class="mono-small">0.010</span>
               </div>
               <input id="sb-smoke" type="range" min="0" max="0.40" step="0.005" value="0.010" />
@@ -459,7 +514,7 @@
 
             <div class="slider-row">
               <div class="slider-head">
-                <label for="sb-overlap">Stove Overlap (<code>o_t</code>)</label>
+                <label for="sb-overlap"><span class="v-tech">Stove Overlap (<code>o_t</code>)</span><span class="v-simple">How much of the fire is on the stove</span></label>
                 <span id="sb-overlap-val" class="mono-small">0.85</span>
               </div>
               <input id="sb-overlap" type="range" min="0" max="1" step="0.05" value="0.85" />
@@ -467,7 +522,7 @@
 
             <div class="slider-row">
               <div class="slider-head">
-                <label for="sb-growth">Flame Growth (<code>g_t</code> /s)</label>
+                <label for="sb-growth"><span class="v-tech">Flame Growth (<code>g_t</code> /s)</span><span class="v-simple">How fast the fire is growing</span></label>
                 <span id="sb-growth-val" class="mono-small">0.002</span>
               </div>
               <input id="sb-growth" type="range" min="-0.02" max="0.05" step="0.001" value="0.002" />
@@ -475,14 +530,14 @@
 
             <div class="slider-row">
               <div class="slider-head">
-                <label for="sb-unattended">Unattended Duration (<code>u_t</code>)</label>
+                <label for="sb-unattended"><span class="v-tech">Unattended Duration (<code>u_t</code>)</span><span class="v-simple">Time left alone</span></label>
                 <span id="sb-unattended-val" class="mono-small">0s</span>
               </div>
               <input id="sb-unattended" type="range" min="0" max="120" step="2" value="0" />
             </div>
 
             <div class="slider-row inline-toggle">
-              <label for="sb-person">Person Detected in Frame (<code>p_t</code>)</label>
+              <label for="sb-person"><span class="v-tech">Person Detected in Frame (<code>p_t</code>)</span><span class="v-simple">Someone is in the kitchen</span></label>
               <input id="sb-person" type="checkbox" checked />
             </div>
           </div>
@@ -496,16 +551,24 @@
               <div class="sev-name" id="sb-level-name">L0 No fire / controlled flame</div>
               <div class="sev-action" id="sb-action">No action</div>
               <div class="sev-meta">
-                <span>Engine: <strong id="sb-model-used">rule_severity</strong></span>
+                <span><span class="v-tech">Engine: </span><span class="v-simple">Decided by: </span><strong id="sb-model-used">rule_severity</strong></span>
               </div>
             </div>
 
-            <div class="threshold-notes">
+            <div class="threshold-notes v-tech">
               <h4>Active Threshold Reference (<code>TH</code>)</h4>
               <ul>
                 <li><code>min_flame</code>: 0.001 &bull; <code>small_flame</code>: 0.03 &bull; <code>spread_flame</code>: 0.08 &bull; <code>room_flame</code>: 0.20</li>
-                <li><code>heavy_smoke</code>: 0.25 &bull; <code>on_stove</code>: 0.70 &bull; <code>fast_growth</code>: 0.01/s &bull; <code>unattended_long</code>: 60s</li>
-                <li><code>min_persist</code>: 0.60 (fire must be seen in &ge;60% of the last 2 s)</li>
+                <li><code>heavy_smoke</code>: 0.25 &bull; <code>on_stove</code>: 0.70 &bull; <code>fast_growth</code>: 0.01/s &bull; <code>unattended_long</code>: 60s &bull; <code>min_persist</code>: 0.60</li>
+              </ul>
+            </div>
+            <div class="threshold-notes v-simple">
+              <h4>Rules of thumb FireScope uses</h4>
+              <ul>
+                <li>A flame bigger than a pan, or away from the stove, means the fire is spreading.</li>
+                <li>Fire filling a fifth of the view or more means the room is on fire.</li>
+                <li>A fire left alone for over a minute raises the level.</li>
+                <li>Heavy smoke is always taken seriously, even without visible flames.</li>
               </ul>
             </div>
           </div>
@@ -513,8 +576,30 @@
       </div>
     </section>
 
+    <!-- Incident Reports Section -->
+    <section id="incidents" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="v-tech">Incident Log</span><span class="v-simple">Fire log</span></div>
+            <h2><span class="v-tech">Recorded Fire Incidents</span><span class="v-simple">Every fire is recorded</span></h2>
+            <p class="section-sub">
+              <span class="v-tech">Every incident detected by <code>demo_live.py</code> is saved with a first-detection snapshot, a peak-severity snapshot,
+              a video clip that starts 3 s before detection, a CSV row and an HTML report.</span><span class="v-simple">When FireScope spots a fire it keeps a photo of the first moment, a photo of the worst moment and a short
+              video that starts a few seconds before the fire was noticed, so you can see what happened.</span>
+            </p>
+          </div>
+        </div>
+        <div id="incident-list" class="levels-grid"><p class="hint-text">Loading incidents...</p></div>
+        <div class="hero-actions" style="margin-top:18px">
+          <a href="/incidents/report.html" class="btn btn-primary" target="_blank"><span class="v-tech">Open incident report</span><span class="v-simple">Open the fire log</span></a>
+          <a href="/incidents/all_incidents.html" class="btn btn-secondary" target="_blank"><span class="v-tech">All incidents</span><span class="v-simple">See every fire</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Deploy & Plug-In Weights Section -->
-    <section id="deploy" class="section">
+    <section id="deploy" class="section only-tech">
       <div class="container">
         <div class="section-head">
           <div>
@@ -555,15 +640,281 @@ gunicorn -w 1 -b 0.0.0.0:$PORT app:app</code></pre>
         </div>
       </div>
     </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">About</div>
+            <h2>A student research project</h2>
+            <p class="section-sub">
+              FireScope was built by Titir Talukder (MS Applied AI, Stevens Institute of Technology),
+              advised by Prof. Hong Man, after seeing how often kitchen smoke alarms go off for nothing
+              and how easily a real kitchen fire can go unnoticed.
+            </p>
+          </div>
+        </div>
+        <div class="deploy-grid">
+          <div class="deploy-card about-me">
+            <h3>Made by Titir Talukder</h3>
+            <p>MS in Applied AI at Stevens Institute of Technology, graduating December 2026. I work on machine learning,
+            embodied AI and robotics, with a focus on human-centered physical systems. Open to full-time roles in
+            AI/ML engineering and robotics.</p>
+            <p class="about-links">
+              <a href="https://www.linkedin.com/in/titir-talukder" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:talukdertitir@gmail.com">talukdertitir@gmail.com</a>
+            </p>
+          </div>
+          <div class="deploy-card">
+            <h3>Please note</h3>
+            <p>FireScope is a research prototype, <strong>not a certified fire alarm</strong>. Always keep working smoke
+            alarms at home. If you see a fire, get out and call your local emergency number.</p>
+          </div>
+          <div class="deploy-card">
+            <h3>Privacy</h3>
+            <p>FireScope does not recognise faces. It only notices that a person is present. Pictures you upload
+            or show to your camera here are used only to run the demo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>FireScope</strong> &mdash; Context-Aware Kitchen Fire Severity Project</span>
-      <span>Powered by <code>firescope_core.py</code> &amp; Flask</span>
+      <span><strong>FireScope</strong> &mdash; <span class="v-tech">context-aware kitchen fire severity estimation</span><span class="v-simple">smart fire alerts for kitchens</span></span>
+      <span>Built by <a href="https://www.linkedin.com/in/titir-talukder" target="_blank" rel="noopener">Titir Talukder</a> &middot; Stevens Institute of Technology &middot; not a certified fire alarm</span>
     </div>
   </footer>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+  (function () {
+    var names = [[/yolo/i, "AI camera model on"], [/demo|heuristic/i, "Demo mode"], [/rule/i, "Built-in rules"],
+                 [/gbm|classifier/i, "Trained model"]];
+    function friendly(el) {
+      if (!el) return;
+      new MutationObserver(function () {
+        if (window.firescopeMode === "tech") return;
+        var t = el.textContent;
+        for (var i = 0; i < names.length; i++) if (names[i][0].test(t) && t !== names[i][1]) { el.textContent = names[i][1]; return; }
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+    ["engine-status-text", "sb-model-used", "live-infer-mode"].forEach(function (id) { friendly(document.getElementById(id)); });
+  })();
+  (function () {
+    var box = document.getElementById("incident-list");
+    function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+    fetch("/api/incidents").then(function (r) { return r.json(); }).then(function (d) {
+      if (d.locked) { box.innerHTML = '<p class="hint-text">The fire log is password protected. Use the buttons below to sign in.</p>'; return; }
+      if (!d.incidents.length) { box.innerHTML = '<p class="hint-text">No fires recorded yet.</p>'; return; }
+      box.innerHTML = d.incidents.map(function (r) {
+        var lvl = parseInt(r.peak_level, 10) || 0;
+        var img = r.peak_snapshot ? '<img src="/incidents/' + encodeURI(r.peak_snapshot) + '" alt="peak snapshot" style="width:100%;border-radius:8px;margin:8px 0">' : "";
+        return '<article class="level-card level-' + lvl + '">' +
+          '<div class="level-head"><span class="level-pill">L' + lvl + '</span><span class="level-score">' + esc(r.peak_score) + ' / 10</span></div>' +
+          '<h3>' + esc(r.incident_id) + '</h3>' + img +
+          '<p>' + esc(r.wall_start) + ' &middot; lasted ' + esc(r.duration_sec) + ' s</p>' +
+          '<div class="level-action"><strong>What to do:</strong> ' + esc(r.recommended_action) + '</div></article>';
+      }).join("") + (d.total > 5 ? '<p class="hint-text">Showing 5 of ' + d.total + ' incidents.</p>' : "");
+    }).catch(function () { box.innerHTML = '<p class="hint-text">Could not load incidents.</p>'; });
+  })();
+  </script>
+  <div id="fs-alert" class="fs-alert" role="alertdialog" aria-modal="true" aria-labelledby="fs-alert-title" hidden>
+    <div class="fs-alert-box">
+      <div class="fs-alert-icon" aria-hidden="true">&#128293;</div>
+      <h2 id="fs-alert-title">FIRE</h2>
+      <p id="fs-alert-msg"></p>
+      <div class="fs-alert-actions">
+        <button type="button" class="btn btn-primary" id="fs-alert-ok">I understand</button>
+        <button type="button" class="btn btn-ghost" id="fs-alert-mute">Silence alarm</button>
+      </div>
+      <p class="fs-alert-note">Demo only. FireScope is a research prototype, not a certified fire alarm.</p>
+    </div>
+  </div>
+  <style>
+    .v-tech, .v-simple { display: contents; }
+    .about-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .about-links a { padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); color:inherit; text-decoration:none; font-weight:600; }
+    .about-links a:hover { border-color:#f08a3c; color:#f5a25d; }
+    .footer a { color:inherit; }
+    #about .deploy-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+    body.mode-simple .v-tech, body.mode-tech .v-simple,
+    body.mode-simple .only-tech, body.mode-tech .only-simple { display: none !important; }
+    .nav-links { white-space: nowrap; }
+    .nav-links a { white-space: nowrap; }
+    .mode-toggle { display: inline-flex; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 3px;
+      background: rgba(255,255,255,.04); cursor: pointer; font: inherit; margin-left: auto; margin-right: 12px; flex-shrink: 0; }
+    .mt-opt { padding: 6px 12px; border-radius: 999px; font-size: 14px; color: #bbb; transition: background .2s, color .2s; }
+    body.mode-simple .mt-simple, body.mode-tech .mt-tech { background: #f0883e; color: #1b1714; font-weight: 600; }
+    .canvas-wrapper { position: relative; }
+    .ytbar { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 14px 8px; z-index: 5;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,.8)); color: #fff;
+      opacity: 0; transition: opacity .25s; border-radius: 0 0 12px 12px; }
+    .ytbar[hidden] { display: none; }
+    .canvas-wrapper:hover .ytbar, .ytbar.yt-paused, .ytbar:focus-within { opacity: 1; }
+    .yt-progress { position: relative; height: 5px; background: rgba(255,255,255,.28); border-radius: 3px;
+      cursor: pointer; margin-bottom: 6px; transition: height .12s; touch-action: none; }
+    .yt-progress:hover, .yt-progress.dragging { height: 8px; }
+    .yt-buffer, .yt-played { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+    .yt-buffer { background: rgba(255,255,255,.45); width: 0; }
+    .yt-played { background: #ff3b30; width: 0; }
+    .yt-knob { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+      background: #ff3b30; left: 0; transform: scale(0); transition: transform .12s; }
+    .yt-progress:hover .yt-knob, .yt-progress.dragging .yt-knob { transform: scale(1); }
+    .yt-tip { position: absolute; bottom: 16px; transform: translateX(-50%); background: rgba(0,0,0,.85); padding: 2px 6px;
+      border-radius: 4px; font: 600 12px/1.4 Inter, Arial, sans-serif; display: none; pointer-events: none; }
+    .yt-progress:hover .yt-tip { display: block; }
+    .yt-row { display: flex; align-items: center; gap: 6px; }
+    .yt-btn { background: none; border: 0; color: #fff; cursor: pointer; width: 36px; height: 36px; padding: 6px;
+      border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
+    .yt-btn:hover, .yt-btn:focus-visible { background: rgba(255,255,255,.15); outline: none; }
+    .yt-btn svg { width: 24px; height: 24px; }
+    .yt-ico-play { display: none; } .ytbar.yt-paused .yt-ico-play { display: block; } .ytbar.yt-paused .yt-ico-pause { display: none; }
+    .yt-time { font: 500 14px Inter, Arial, sans-serif; margin-left: 6px; font-variant-numeric: tabular-nums; }
+    .yt-spacer { flex: 1; }
+    .yt-speed { width: auto; padding: 6px 10px; font: 700 14px Inter, Arial, sans-serif; }
+    .fs-alert { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+      background: rgba(120, 0, 0, .55); animation: fsFlash 1s steps(2, start) infinite; padding: 16px; }
+    .fs-alert[hidden] { display: none; }
+    .fs-alert.level-2 { background: rgba(160, 80, 0, .45); animation: none; }
+    @keyframes fsFlash { 50% { background: rgba(200, 0, 0, .75); } }
+    .fs-alert-box { background: #1b1714; color: #fff; border: 4px solid #e53935; border-radius: 16px; max-width: 560px;
+      width: 100%; padding: 28px 28px 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .fs-alert.level-2 .fs-alert-box { border-color: #ff9800; }
+    .fs-alert-icon { font-size: 54px; line-height: 1; }
+    .fs-alert-box h2 { margin: 10px 0 8px; font-size: 32px; letter-spacing: .02em; color: #ff5a4f; }
+    .fs-alert.level-2 .fs-alert-box h2 { color: #ffb74d; }
+    .fs-alert-box p { font-size: 18px; line-height: 1.5; margin: 0 0 18px; }
+    .fs-alert-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .fs-alert-note { font-size: 13px !important; opacity: .7; margin: 14px 0 0 !important; }
+    @media (prefers-reduced-motion: reduce) { .fs-alert { animation: none; } }
+  </style>
+  <script>
+  /* ---------- Simple / Technical wording switch ---------- */
+  (function () {
+    var KEY = "firescope-mode-v2", btn = document.getElementById("mode-toggle");
+    function get() { try { return localStorage.getItem(KEY) || "tech"; } catch (e) { return "tech"; } }
+    function set(m) {
+      document.body.classList.toggle("mode-tech", m === "tech");
+      document.body.classList.toggle("mode-simple", m !== "tech");
+      if (btn) btn.setAttribute("aria-pressed", m === "tech" ? "true" : "false");
+      window.firescopeMode = m;
+      try { localStorage.setItem(KEY, m); } catch (e) {}
+    }
+    set(get());
+    if (btn) btn.addEventListener("click", function () { set(window.firescopeMode === "tech" ? "simple" : "tech"); });
+  })();
+  /* ---------- YouTube-style video bar (uploaded videos) ---------- */
+  (function () {
+    var v = document.getElementById("hidden-video"), bar = document.getElementById("ytbar");
+    if (!v || !bar) return;
+    var prog = document.getElementById("yt-progress"), played = document.getElementById("yt-played"),
+        buf = document.getElementById("yt-buffer"), knob = document.getElementById("yt-knob"),
+        tip = document.getElementById("yt-tip"), time = document.getElementById("yt-time"),
+        speedBtn = document.getElementById("yt-speed"), wrap = bar.parentElement;
+    var SPEEDS = [0.5, 1, 1.5, 2, 4], speed = 1, dragging = false, hover = false;
+    function fmt(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + (x % 60)).slice(-2); }
+    function isFile() { return !v.srcObject && !!(v.currentSrc || v.src) && isFinite(v.duration) && v.duration > 0; }
+    function frac(e) { var r = prog.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); }
+    function paint(f) { var pct = (f * 100).toFixed(2) + "%"; played.style.width = pct; knob.style.left = pct;
+      prog.setAttribute("aria-valuenow", Math.round(f * 100)); }
+    function refresh() {
+      bar.hidden = !isFile();
+      if (bar.hidden) return;
+      if (!dragging) paint(v.currentTime / v.duration);
+      if (v.buffered.length) buf.style.width = (100 * v.buffered.end(v.buffered.length - 1) / v.duration) + "%";
+      time.textContent = fmt(v.currentTime) + " / " + fmt(v.duration);
+      bar.classList.toggle("yt-paused", v.paused);
+      if (v.playbackRate !== speed) v.playbackRate = speed;
+    }
+    ["loadedmetadata", "timeupdate", "play", "pause", "emptied", "durationchange", "progress", "seeked"].forEach(function (e) { v.addEventListener(e, refresh); });
+    function togglePlay() {
+      var pageBtn = document.getElementById("upload-play-btn");   // keep the page's own play/pause state in step
+      if (pageBtn && !pageBtn.disabled) pageBtn.click(); else (v.paused ? v.play() : v.pause());
+      setTimeout(refresh, 50);
+    }
+    function skip(d) { v.currentTime = Math.min(Math.max(0, v.currentTime + d), v.duration - 0.05); refresh(); }
+    document.getElementById("yt-play").addEventListener("click", togglePlay);
+    document.getElementById("yt-back").addEventListener("click", function () { skip(-10); });
+    document.getElementById("yt-fwd").addEventListener("click", function () { skip(10); });
+    speedBtn.addEventListener("click", function () {
+      speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; v.playbackRate = speed;
+      speedBtn.textContent = speed + "\u00d7";
+    });
+    prog.addEventListener("pointerdown", function (e) { dragging = true; prog.classList.add("dragging"); prog.setPointerCapture(e.pointerId); paint(frac(e)); });
+    prog.addEventListener("pointermove", function (e) {
+      var f = frac(e); tip.style.left = (f * 100) + "%"; tip.textContent = fmt(f * (v.duration || 0));
+      if (dragging) paint(f);
+    });
+    prog.addEventListener("pointerup", function (e) {
+      if (!dragging) return; dragging = false; prog.classList.remove("dragging"); v.currentTime = frac(e) * v.duration; refresh();
+    });
+    prog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { skip(5); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { skip(-5); e.preventDefault(); }
+    });
+    wrap.addEventListener("mouseenter", function () { hover = true; });
+    wrap.addEventListener("mouseleave", function () { hover = false; });
+    document.addEventListener("keydown", function (e) {     // YouTube keys while the pointer is over the video
+      if (!hover || bar.hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === "k" || e.key === " ") { togglePlay(); e.preventDefault(); }
+      else if (e.key === "ArrowRight" || e.key === "l") { skip(e.key === "l" ? 10 : 5); e.preventDefault(); }
+      else if (e.key === "ArrowLeft" || e.key === "j") { skip(e.key === "j" ? -10 : -5); e.preventDefault(); }
+    });
+    setInterval(refresh, 500);
+  })();
+
+  /* ---------- fire warning pop-up + alarm sound on the site ---------- */
+  (function () {
+    var tag = document.getElementById("live-level-tag"), box = document.getElementById("fs-alert");
+    if (!tag || !box) return;
+    var title = document.getElementById("fs-alert-title"), msg = document.getElementById("fs-alert-msg");
+    var shown = 0, ctx = null, timer = null, muted = false;
+    var TEXT = {
+      2: ["Warning: check the kitchen", "There is a fire and nobody is watching it, or it is growing. Go back and put it out. Cover a pan with a lid; never use water on an oil fire."],
+      3: ["FIRE: evacuate now", "The fire is spreading. Leave by the nearest exit, close doors behind you, and call 911 from outside."],
+      4: ["FIRE EMERGENCY: get out now", "The room is on fire. Get everyone out immediately and call 911. Do not go back inside."]
+    };
+    function audio() {
+      if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    // browsers only allow sound after a click: unlock it on the first click anywhere
+    document.addEventListener("click", audio, { once: true });
+    function beep(freq, start, dur, type, vol) {
+      var a = audio(); if (!a) return;
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.value = freq; o.connect(g); g.connect(a.destination);
+      var t = a.currentTime + start;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      g.gain.setValueAtTime(vol, t + dur - 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    function temporal3() { beep(3100, 0, .5, "square", .12); beep(3100, 1, .5, "square", .12); beep(3100, 2, .5, "square", .12); }
+    function stopSound() { if (timer) { clearInterval(timer); timer = null; } }
+    function startEvac() { stopSound(); if (muted) return; temporal3(); timer = setInterval(temporal3, 4000); }
+    function chime() { if (muted) return; beep(880, 0, .35, "sine", .2); beep(660, .35, .5, "sine", .2); }
+    function level() { var m = /(\d)/.exec(tag.textContent || ""); return m ? parseInt(m[1], 10) : 0; }
+    function show(l) {
+      title.textContent = TEXT[l][0]; msg.textContent = TEXT[l][1];
+      box.className = "fs-alert level-" + l; box.hidden = false;
+      document.getElementById("fs-alert-ok").focus();
+      if (l >= 3) startEvac(); else { stopSound(); chime(); }
+    }
+    function check() {
+      var l = level();
+      if (l >= 2 && l > shown) { shown = l; show(l); }
+      else if (l < 2 && shown) { shown = 0; muted = false; stopSound(); box.hidden = true; }   // fire over: re-arm
+    }
+    new MutationObserver(check).observe(tag, { childList: true, characterData: true, subtree: true });
+    document.getElementById("fs-alert-ok").addEventListener("click", function () { box.hidden = true; });
+    document.getElementById("fs-alert-mute").addEventListener("click", function () { muted = true; stopSound(); box.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) box.hidden = true; });
+  })();
+  </script>
 </body>
 </html>

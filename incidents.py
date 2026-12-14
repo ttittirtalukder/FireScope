@@ -6,8 +6,10 @@ incidents. For each incident it saves:
     first.jpg   annotated frame when the incident started
     peak.jpg    annotated frame at the highest severity
     clip.mp4    annotated video, including a few seconds BEFORE detection
-and appends one row to incidents.csv. At the end it writes report.html,
-a page listing every incident with its snapshots.
+and appends one row to incidents.csv (every incident is kept there). At the
+end it writes two pages:
+    report.html         the 5 most recent incidents, with a link to the rest
+    all_incidents.html  every incident ever recorded
 
 An incident starts when the (smoothed) level reaches `start_level` and ends
 after the level has stayed below it for `end_calm_sec` seconds.
@@ -91,6 +93,17 @@ def draw_zoom(annotated, clean, fire_boxes, smoke_boxes=(), scale=0.33, pad=0.5,
     cv2.putText(annotated, label, (zx1 + 4, zy1 - 7), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
 
+def open_writer(path, fps, size):
+    """H.264 ("avc1") plays inside web browsers; fall back to mp4v if this
+    OpenCV build has no H.264 encoder (the clip then downloads instead)."""
+    for code in ("avc1", "mp4v"):
+        w = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*code), fps, size)
+        if w.isOpened():
+            return w
+        w.release()
+    raise RuntimeError(f"Could not open a video writer for {path}")
+
+
 # ----------------------------------------------------------------------------
 # Incident logger
 # ----------------------------------------------------------------------------
@@ -157,7 +170,7 @@ class IncidentLogger:
         os.makedirs(folder, exist_ok=True)
         h, w = annotated.shape[:2]
         clip = os.path.join(folder, "clip.mp4")
-        writer = cv2.VideoWriter(clip, cv2.VideoWriter_fourcc(*"mp4v"), self.fps, (w, h))
+        writer = open_writer(clip, self.fps, (w, h))
         for f in self.preroll:                       # seconds before detection
             writer.write(f)
         writer.write(annotated)
@@ -233,7 +246,9 @@ class IncidentLogger:
 LEVEL_COLORS = {0: "#4caf50", 1: "#e0c200", 2: "#ff9800", 3: "#ff5722", 4: "#d50000"}
 
 
-def write_report(root):
+def write_report(root, recent=5):
+    """Write report.html (latest `recent` incidents) and all_incidents.html
+    (all of them). Returns the path of report.html."""
     csv_path = os.path.join(root, "incidents.csv")
     rows = []
     if os.path.exists(csv_path):
@@ -241,6 +256,19 @@ def write_report(root):
             rows = list(csv.DictReader(f))
     rows.sort(key=lambda r: r["wall_start"], reverse=True)
 
+    total = len(rows)
+    older = total - recent
+    if older > 0:
+        note = (f'<p class="more">Showing the {recent} most recent of {total} incidents. '
+                f'<a href="all_incidents.html">See all {total} incidents &rarr;</a></p>')
+    else:
+        note = ""
+    back = '<p class="more"><a href="report.html">&larr; Back to recent incidents</a></p>'
+    _write_page(os.path.join(root, "all_incidents.html"), rows, rows, "FireScope: All Incidents", back)
+    return _write_page(os.path.join(root, "report.html"), rows, rows[:recent], "FireScope Incident Report", note)
+
+
+def _write_page(out, all_rows, rows, title, note):
     def e(x):
         return html.escape(str(x))
 
@@ -268,11 +296,11 @@ def write_report(root):
   <p><a href="{e(r['clip'])}">Open video clip</a></p>
 </section>""")
 
-    worst = max((int(r["peak_level"]) for r in rows), default=0)
+    worst = max((int(r["peak_level"]) for r in all_rows), default=0)
     body = "\n".join(cards) if cards else "<p>No incidents recorded.</p>"
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FireScope Incident Report</title>
+<title>{title}</title>
 <style>
 body{{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#1b1714;color:#eee;margin:0;padding:24px}}
 .wrap{{max-width:980px;margin:auto}} h1{{margin:0 0 4px}} .sub{{color:#aaa;margin-bottom:20px}}
@@ -285,18 +313,19 @@ body{{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#1b1714;col
 th{{text-align:left;color:#aaa;font-weight:500;padding:4px 8px 4px 0;white-space:nowrap}} td{{padding:4px 16px 4px 0}}
 .shots{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}}
 figure{{margin:0}} img{{width:100%;border-radius:6px}} figcaption{{color:#aaa;font-size:13px;margin-top:4px}}
-a{{color:#ffb74d}} @media(max-width:640px){{.shots{{grid-template-columns:1fr}}}}
+a{{color:#ffb74d}} .more{{background:#26201c;border-radius:10px;padding:10px 16px;margin:0 0 18px}} @media(max-width:640px){{.shots{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
-<h1>FireScope Incident Report</h1>
+<h1>{title}</h1>
 <div class="sub">Generated {datetime.now().strftime("%Y-%m-%d %H:%M")} &middot; research prototype, not a certified fire alarm</div>
 <div class="summary">
-  <div class="stat"><b>{len(rows)}</b>incidents</div>
-  <div class="stat"><b>{sum(1 for r in rows if int(r['peak_level']) >= 3)}</b>fire-department level (L3+)</div>
+  <div class="stat"><b>{len(all_rows)}</b>incidents in total</div>
+  <div class="stat"><b>{sum(1 for r in all_rows if int(r['peak_level']) >= 3)}</b>fire-department level (L3+)</div>
   <div class="stat"><b style="color:{LEVEL_COLORS[worst]}">L{worst}</b>worst level</div>
 </div>
+{note}
 {body}
+{note if len(rows) > 3 else ""}
 </div></body></html>"""
-    out = os.path.join(root, "report.html")
     with open(out, "w") as f:
         f.write(page)
     return out

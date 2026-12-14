@@ -250,7 +250,12 @@ class Smoother:
 # Running the two detectors on one frame
 # ----------------------------------------------------------------------------
 class FrameAnalyzer:
-    def __init__(self, fire_model, coco_model, window_sec=5.0, stove_roi=None):
+    def __init__(self, fire_model, coco_model, window_sec=5.0, stove_roi=None, imgsz=640, conf_fire=None):
+        """imgsz: size the fire model looks at. 640 = trained size (fast); 1280 finds small,
+        early flames in wide or 360-degree views better, at about 3-4x the cost.
+        conf_fire: confidence needed for fire/smoke (default CONF_FIRE / CONF_SMOKE)."""
+        self.imgsz = imgsz
+        self.conf_fire = conf_fire
         """stove_roi: optional fixed (x1, y1, x2, y2) of the stove in the
         camera view. Strongly recommended for a fixed kitchen camera; when
         None, the last detected COCO oven box is used."""
@@ -267,11 +272,11 @@ class FrameAnalyzer:
 
     def analyze(self, frame, t):
         h, w = frame.shape[:2]
-        fr = self.fire_model.predict(frame, verbose=False)[0]
+        fr = self.fire_model.predict(frame, verbose=False, imgsz=self.imgsz)[0]
         cr = self.coco_model.predict(frame, verbose=False, classes=[COCO_PERSON, *COCO_STOVE_LIKE, *COCO_ANIMALS])[0]
 
-        fire = boxes_from_result(fr, self.fire_ids, CONF_FIRE)
-        smoke = boxes_from_result(fr, self.smoke_ids, CONF_SMOKE)
+        fire = boxes_from_result(fr, self.fire_ids, self.conf_fire or CONF_FIRE)
+        smoke = boxes_from_result(fr, self.smoke_ids, self.conf_fire or CONF_SMOKE)
         person = boxes_from_result(cr, {COCO_PERSON}, CONF_PERSON)
         stoves = boxes_from_result(cr, COCO_STOVE_LIKE, CONF_STOVE)
         animals = boxes_from_result(cr, COCO_ANIMALS, CONF_ANIMAL)   # display only
