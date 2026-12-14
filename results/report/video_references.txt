@@ -1,0 +1,29 @@
+IEEE reference entries for the evaluation videos
+
+
+[14] City of Maplewood MN, “Kitchen Fire Safety Demo,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=nSLtFHdCLWw. Accessed: Dec. 13, 2026.
+    (kitchen_demo.mp4)
+[15] Inside Edition, “How to Safely Put Out a Kitchen Fire,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=AFwkGTEles8. Accessed: Dec. 13, 2026.
+    (yt01_inside_edition_kitchen_fire.mp4)
+[16] Emberlane Ambience, “Kettle Steaming on a Wood Cook Stove: Christmas Kitchen Night,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=dvYGhNkIfLU. Accessed: Dec. 13, 2026.
+    (cf01_kettle_wood_stove.mp4)
+[17] Hillrein stove, “Would you like to try this awesome smokeless wood stove? It runs only on firewood, no gas required,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=Rfc6uDeEBKU. Accessed: Dec. 13, 2026.
+    (cf02_wok_wood_stove.mp4)
+[18] Jeff Budde, “4K Cinematic Golden Hour: Stunning Sunrise & Sunset Nature Timelapse B-Roll,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=OckPduwD_o8. Accessed: Dec. 13, 2026.
+    (nf01_sunrise_sunset_timelapse.mp4)
+[19] Sunset Escapes, “Golden Hour Sunset: Peaceful Relaxing Day!,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=oJlNDvkYEi8. Accessed: Dec. 13, 2026.
+    (nf02_golden_hour_short.mp4)
+[20] American Cities 4K Ultra HD, “New York Sunset in 4K Ultra HD HDR: Golden Hour Cityscape,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=BN5dc3FbY3U. Accessed: Dec. 13, 2026.
+    (nf03_nyc_sunset_cityscape.mp4)
+[21] BuzzFeedVideo, “People Try Walking Their Cats,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=9C1leq--_wM. Accessed: Dec. 13, 2026.
+    (nf04_people_walking_cats.mp4)
+[22] Stray Paws of Istanbul, “I Met the Most Talkative Stray Cat Ever,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=ePuIFfU8i4w. Accessed: Dec. 13, 2026.
+    (nf05_talkative_stray_cat.mp4)
+[23] Muhammed Jamnas, “Background video, people, walking,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=ORrrKXGx2SE. Accessed: Dec. 13, 2026.
+    (nf06.mp4)
+[24] Oh Happy Hen, “Volume up to hear some happy chicken sounds,” YouTube. [Online Video]. Available: https://www.youtube.com/watch?v=dFZa2KZ4fG4. Accessed: Dec. 13, 2026.
+    (nf07_chickens.mp4)
+[25] National Institute of Standards and Technology, “Fire Calorimetry Database (FCD).” [Online]. Available: https://www.nist.gov/laboratories/tools-instruments/fire-calorimetry-database-fcd. Accessed: Dec. 13, 2026.
+    (nist_kitchen.mp4)
+[26] National Institute of Standards and Technology, “360° Video of a Replica Museum Collection Storage Room Fire.” [Online]. Available: https://www.nist.gov/video/360deg-video-replica-museum-collection-storage-room-fire. Accessed: Dec. 13, 2026.
+    (kitchen_fire_02.mp4)
