@@ -26,26 +26,40 @@ pip install -r requirements.txt
 
 | Step | Command | Output |
 |---|---|---|
-| 1. Data | Download the Kaggle copy of D-Fire (linked from [gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset)), unzip into `data/dfire/`, then `python prepare_data.py` | `data/data.yaml` |
+| 1. Data | Unzip each YOLO-format dataset into its own folder under `data/` (e.g. `data/dfire/`, `data/homefire/`, `data/kitchen/`), then `python merge_datasets.py` (or `python prepare_data.py` for D-Fire alone) | `data/merged/`, `data/data.yaml` |
 | 2. Detector | `python train_detector.py --quick` (first result) or `python train_detector.py` (full) | `models/best.pt`, test mAP |
 | 3. Features | Put clips in `videos/`, then `python extract_features.py` | `results/features.csv` |
 | 4. Labels | Copy `labels_template.csv` to `labels.csv`, one row per clip segment (level 0–4) | `labels.csv` |
 | 5. Severity | `python train_severity.py` | `results/results_table.csv`, plots, `models/severity_gbm.joblib` |
-| 6. Demo | `python demo_live.py --source 0` (webcam) or `--source videos/clip.mp4 --save outputs/demo.mp4` | live overlay |
+| 6. Demo | `python demo_live.py --source 0` (webcam) or `--source videos/clip.mp4 --save outputs/demo.mp4` | live overlay, plus an incident log |
+| 7. Incidents | Written automatically during the demo; opens when you quit | `outputs/incidents/report.html`, `incidents.csv`, per-incident snapshots and clips |
+| Optional | `python make_hard_negatives.py <clips>` then `python train_detector.py --finetune --quick` | fewer look-alike false alarms (e.g. pet fur) |
+
+## Datasets
+
+- D-Fire ([gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset), Kaggle copy `sayedgamal99/smoke-fire-detection-yolo`)
+- Home Fire Dataset (Kaggle `pengbo00/home-fire-dataset`)
+- Kitchen safety (Roboflow Universe `kitchenguard-ai`, exported as YOLOv8)
+- Own normal-cooking clips for the false-alarm test
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `firescope_core.py` | Per-frame and temporal features, severity rules, classifier, metrics |
-| `prepare_data.py` | Finds dataset splits, writes `data/data.yaml` |
+| `merge_datasets.py` | Merges several datasets into two classes (smoke, fire) |
+| `prepare_data.py` | Single-dataset alternative: D-Fire only |
+| `check_homefire.py` | Draws Home Fire labels on sample images to verify the class order |
 | `train_detector.py` | Fine-tunes YOLOv8n on fire and smoke (Apple GPU, NVIDIA GPU or CPU) |
 | `extract_features.py` | Runs both detectors over videos and saves features |
 | `train_severity.py` | Trains the cost-sensitive classifier, baselines and ablation |
-| `demo_live.py` | Real-time webcam or video demo |
+| `demo_live.py` | Real-time webcam or video demo, with zoom on the fire and purple boxes for pets |
+| `alarm.py` | Alarm sound (standard temporal-3 fire-alarm pattern) and pop-up warnings: chime at level 2, evacuation alarm at levels 3–4. Test with `python alarm.py` |
+| `incidents.py` | Incident logger: snapshots, clip with pre-roll, CSV and HTML report |
+| `make_hard_negatives.py` | Optional: collects look-alike frames (no fire) and measures false alarms before vs after fine-tuning |
 
 Datasets, videos and model weights are not stored in this repository (see `.gitignore`).
 
 ## Safety note
 
-FireScope is a research prototype for decision support, not a certified fire alarm. No real fires were started to collect data.
+FireScope is a research prototype for decision support, not a certified fire alarm. It is tuned to prefer false alarms over missed fires, so look-alikes such as orange or fluffy pet fur can still trigger an alert. No real fires were started to collect data.
